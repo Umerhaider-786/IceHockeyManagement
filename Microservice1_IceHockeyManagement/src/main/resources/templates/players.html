@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Players</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 10px; text-decoration: none; font-weight: bold; }
+        table { border-collapse: collapse; width: 80%; margin-top: 10px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: left; }
+        input { margin: 5px 0; padding: 5px; width: 200px; }
+        button { padding: 5px 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Ice Hockey Management System</h1>
+    <nav>
+        <a th:href="@{/teams}">View Teams</a>
+        <a th:href="@{/players}">View Players</a>
+    </nav>
+    <hr>
+
+    <h2>Players</h2>
+
+    <!-- Form for Add / Edit -->
+    <form th:action="@{/players}" method="post">
+		<input type="hidden" name="id" th:value="${player.id}" th:if="${player.id != null}" />
+        <input type="text" name="firstName" placeholder="First Name" th:value="${player.firstName}" required />
+        <input type="text" name="lastName" placeholder="Last Name" th:value="${player.lastName}" required />
+        <input type="text" name="position" placeholder="Position" th:value="${player.position}" required />
+        <input type="number" name="jerseyNumber" placeholder="Jersey Number" th:value="${player.jerseyNumber}" required />
+        <input type="number" name="age" placeholder="Age" th:value="${player.age}" required />
+        <input type="text" name="teamId" placeholder="Team ID" th:value="${player.teamId}" required />
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Player List Table -->
+    <h3>All Players</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Jersey #</th>
+                <th>Age</th>
+                <th>Team ID</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${players}">
+                <td th:text="${p.firstName} + ' ' + ${p.lastName}"></td>
+                <td th:text="${p.position}"></td>
+                <td th:text="${p.jerseyNumber}"></td>
+                <td th:text="${p.age}"></td>
+                <td th:text="${p.teamId}"></td>
+                <td>
+                    <a th:href="@{/players/edit/{id}(id=${p.id})}">Edit</a> |
+                    <a th:href="@{/players/delete/{id}(id=${p.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

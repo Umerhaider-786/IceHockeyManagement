@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Teams</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 10px; text-decoration: none; font-weight: bold; }
+        table { border-collapse: collapse; width: 80%; margin-top: 10px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: left; }
+        input { margin: 5px 0; padding: 5px; width: 200px; }
+        button { padding: 5px 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Ice Hockey Management System</h1>
+    <nav>
+        <a th:href="@{/teams}">View Teams</a>
+        <a th:href="@{/players}">View Players</a>
+    </nav>
+    <hr>
+
+    <h2>Teams</h2>
+
+    <!-- Form for Add / Edit -->
+    <form th:action="@{/teams}" method="post">
+		<input type="hidden" name="id" th:value="${team.id}" th:if="${team.id != null}" />
+        <input type="text" name="teamName" placeholder="Team Name" th:value="${team.teamName}" required />
+        <input type="text" name="city" placeholder="City" th:value="${team.city}" required />
+        <input type="text" name="founded" placeholder="Founded" th:value="${team.founded}" required />
+        <input type="text" name="coachName" placeholder="Coach" th:value="${team.coachName}" required />
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Team List Table -->
+    <h3>All Teams</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Team Name</th>
+                <th>City</th>
+                <th>Founded</th>
+                <th>Coach</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="t : ${teams}">
+                <td th:text="${t.teamName}"></td>
+                <td th:text="${t.city}"></td>
+                <td th:text="${t.founded}"></td>
+                <td th:text="${t.coachName}"></td>
+                <td>
+                    <a th:href="@{/teams/edit/{id}(id=${t.id})}">Edit</a> |
+                    <a th:href="@{/teams/delete/{id}(id=${t.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
